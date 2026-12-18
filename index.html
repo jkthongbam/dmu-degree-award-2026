@@ -456,7 +456,9 @@ function getFilteredCandidates(id) {
 function displayCandidates(id) {
  const category = categories.find(c => c.id === id);
  const filtered = getFilteredCandidates(id);
-
+filtered.sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+);
  const tbody = document.getElementById(id+"-table");
  const count = document.getElementById(id+"-count");
 
