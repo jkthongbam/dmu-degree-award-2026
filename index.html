@@ -1,0 +1,613 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degree and Award Committee | Dhanamanjuri University</title>
+
+<!-- Libraries for reading CSV and creating ZIP downloads -->
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+<style>
+:root{
+ --navy:#12365b;--navy2:#0b2744;--red:#8f2435;
+ --gold:#c8a65b;--ink:#1e293b;--muted:#64748b;
+ --bg:#f3f6fa;--line:#e3e9f0;--white:#fff
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit}
+.topline{height:5px;background:var(--gold)}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.head{max-width:1120px;margin:auto;padding:22px 24px;display:flex;align-items:center;gap:18px}
+.logo{width:82px;height:82px;flex:0 0 82px;border:1px dashed #cbd5e1;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--red);text-align:center;font-size:11px;font-weight:bold;padding:8px}
+.logo img{width:100%;height:100%;object-fit:contain}
+.univ{color:var(--navy);font-size:clamp(20px,3vw,29px);font-weight:800;letter-spacing:.4px;line-height:1.2}
+.place{color:var(--muted);font-size:13px;letter-spacing:1.2px;margin-top:5px}
+.headright{margin-left:auto;text-align:right;color:var(--muted);font-size:13px}
+nav{background:var(--navy2);color:white}
+.navinner{max-width:1120px;margin:auto;padding:0 24px;display:flex;gap:26px;align-items:center;min-height:48px;font-size:14px}
+nav a{text-decoration:none;color:#fff;opacity:.92}
+nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(115deg,var(--navy2),var(--navy));color:#fff}
+.hero-inner{max-width:1120px;margin:auto;padding:44px 24px 42px}
+.eyebrow{color:#e8d7a9;text-transform:uppercase;letter-spacing:1.8px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.15;margin:10px 0 12px}
+.hero p{max-width:700px;color:#e2eaf3;margin:0;font-size:16px}
+main{max-width:1120px;margin:32px auto 60px;padding:0 24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 18px}
+h2{color:var(--navy);font-size:23px;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:5px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 4px 15px rgba(15,40,70,.045);display:flex;flex-direction:column;min-height:220px}
+.cardtop{display:flex;gap:14px;align-items:center}
+.number{width:43px;height:43px;border-radius:11px;background:#edf3f9;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.card h3{font-size:19px;color:var(--navy);margin:0}
+.card p{font-size:14px;color:var(--muted);margin:12px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.tag{background:#f1f5f9;border:1px solid #e4eaf0;border-radius:20px;padding:5px 9px;font-size:12px;color:#40536a;text-decoration:none;cursor:pointer}
+.tag:hover{background:#e3ebf5}
+.actions{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:10px 15px;border-radius:7px;font-size:13px;font-weight:bold;border:0;cursor:pointer}
+.btn:hover{background:var(--navy2)}
+.btn.disabled{background:#e9edf2;color:#64748b;cursor:default}
+.status{font-size:12px;color:#8a5a17}
+.notice{margin-top:26px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:9px;padding:18px 20px}
+.notice strong{color:var(--navy)}
+.notice p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.list-section{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:24px;scroll-margin-top:20px}
+.list-section h2{margin-bottom:5px}
+.list-intro{color:var(--muted);font-size:13px;margin:0 0 18px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:18px 0}
+.filters input,.filters select{width:100%;min-width:0;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px;background:white;color:var(--ink)}
+.downloads{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.count{font-size:13px;color:var(--muted);margin:12px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th{background:var(--navy);color:white;text-align:left;padding:11px 10px}
+td{padding:10px;border-bottom:1px solid var(--line)}
+tbody tr:hover{background:#f5f8fb}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.loading{color:var(--muted);font-size:14px}
+.error{color:#a12626;font-size:14px}
+footer{background:var(--navy2);color:#d9e3ee;padding:24px}
+.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+.foot a{color:#fff}
+@media(max-width:760px){
+ .filters{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+ .head{padding:17px 16px}
+ .logo{width:64px;height:64px;flex-basis:64px}
+ .headright{display:none}
+ .navinner{padding:0 16px;gap:18px;overflow:auto;white-space:nowrap}
+ .hero-inner{padding:34px 18px}
+ main{padding:0 16px;margin-top:25px}
+ .cards{grid-template-columns:1fr}
+ .section-head{display:block}
+ .card{min-height:0}
+ .list-section{padding:16px}
+ .filters{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header>
+ <div class="head">
+  <div class="logo">
+   <img src="assets/logo.png" alt="Dhanamanjuri University logo"
+    onerror="this.style.display='none';this.parentElement.innerHTML='OFFICIAL<br>UNIVERSITY<br>LOGO';">
+  </div>
+  <div>
+   <div class="univ">DHANAMANJURI UNIVERSITY</div>
+   <div class="place">IMPHAL · MANIPUR</div>
+  </div>
+  <div class="headright">OFFICIAL INFORMATION PORTAL<br>SECOND CONVOCATION</div>
+ </div>
+</header>
+
+<nav>
+ <div class="navinner">
+  <a href="#home">Home</a>
+  <a href="#candidate-lists">Candidate Lists</a>
+  <a href="#important-information">Important Information</a>
+  <a href="https://dmu.ac.in/" target="_blank" rel="noopener">University Website ↗</a>
+ </div>
+</nav>
+
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">Second Convocation</div>
+  <h1>Degree and Award Committee</h1>
+  <p>Programme-grouped information relating to candidates considered for the award of Ph.D., postgraduate, undergraduate and vocational qualifications.</p>
+ </div>
+</section>
+
+<main>
+ <section id="candidate-lists">
+  <div class="section-head">
+   <div>
+    <h2>Candidate Lists</h2>
+    <p class="sub">Select a category to access the consolidated and programme-wise lists.</p>
+   </div>
+  </div>
+
+  <div class="cards">
+
+   <article class="card">
+    <div class="cardtop"><div class="number">01</div><h3>Ph.D. Programmes</h3></div>
+    <p>Consolidated list of research scholars for the award of Ph.D. degrees.</p>
+    <div class="tags"><span class="tag">Ph.D. candidates</span></div>
+    <div class="actions">
+     <span class="btn disabled">File will be added</span>
+     <span class="status">Not yet uploaded</span>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="cardtop"><div class="number">02</div><h3>Postgraduate (PG) Programmes</h3></div>
+    <p>Postgraduate candidates, with consolidated and programme-wise lists.</p>
+    <div class="tags"><a class="tag" href="#pg-list">PG candidate lists</a></div>
+    <div class="actions">
+     <a class="btn" href="#pg-list">View PG Lists</a>
+     <span class="status" id="pg-status">Loading file...</span>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="cardtop"><div class="number">03</div><h3>Undergraduate (UG) Programmes</h3></div>
+    <p>General undergraduate programmes, with each graduating group identified separately.</p>
+    <div class="tags">
+     <a class="tag batch-link" href="#ug-list" data-category="ug" data-year="2026" data-semester="8th">8th Semester 2026</a>
+     <a class="tag batch-link" href="#ug-list" data-category="ug" data-year="2025" data-semester="6th">6th Semester 2025</a>
+     <a class="tag batch-link" href="#ug-list" data-category="ug" data-year="2026" data-semester="6th">6th Semester 2026</a>
+    </div>
+    <div class="actions">
+     <a class="btn" href="#ug-list">View UG Lists</a>
+     <span class="status" id="ug-status">Loading file...</span>
+    </div>
+   </article>
+
+   <article class="card">
+    <div class="cardtop"><div class="number">04</div><h3>Vocational Programmes</h3></div>
+    <p>Separate candidate lists for Bachelor of Vocation and Master of Vocation programmes.</p>
+    <div class="tags">
+     <a class="tag" href="#bvoc-list">B.Voc.</a>
+     <a class="tag" href="#mvoc-list">M.Voc.</a>
+    </div>
+    <div class="actions">
+     <a class="btn" href="#bvoc-list">View B.Voc. Lists</a>
+     <a class="btn" href="#mvoc-list">View M.Voc. Lists</a>
+    </div>
+   </article>
+
+  </div>
+ </section>
+
+ <!-- Candidate-list sections are generated here by JavaScript -->
+ <div id="candidateSections"></div>
+
+ <section class="notice" id="important-information">
+  <strong>Important information</strong>
+  <p>Candidate lists and supporting documents will be published here after they are finalised and approved for release. Please refer to the relevant list for programme-wise details and eligibility status.</p>
+ </section>
+</main>
+
+<footer>
+ <div class="foot">
+  <div><strong>Dhanamanjuri University</strong><br>Imphal, Manipur</div>
+  <div>
+   <a href="https://dmu.ac.in/" target="_blank" rel="noopener">Visit the University Website</a><br>
+   <span>Degree and Award Committee · Convocation Information</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+/* --------------------------------------------------
+   DATA FILES
+   Keep these CSV files in the same folder as index.html.
+-------------------------------------------------- */
+
+const categories = [
+ {id:"ug", name:"Undergraduate (UG)", file:"ug.csv", hasSemester:true},
+ {id:"pg", name:"Postgraduate (PG)", file:"pg.csv", hasSemester:false},
+ {id:"bvoc", name:"Bachelor of Vocation (B.Voc.)", file:"bvoc.csv", hasSemester:false},
+ {id:"mvoc", name:"Master of Vocation (M.Voc.)", file:"mvoc.csv", hasSemester:false}
+];
+
+const candidateData = {};
+
+/* --------------------------------------------------
+   BASIC HELPERS
+-------------------------------------------------- */
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function getField(row, names) {
+ for (const name of names) {
+  if (row[name] !== undefined && String(row[name]).trim() !== "") {
+   return String(row[name]).trim();
+  }
+ }
+ return "";
+}
+
+function normaliseSemester(value) {
+ const match = String(value || "").match(/(6th|8th|4th|2nd|1st)/i);
+ return match ? match[1].toLowerCase() : String(value || "").trim();
+}
+
+function normaliseCandidate(row) {
+ return {
+  form:getField(row,["formno","formnumber","form"]),
+  name:getField(row,["name"]),
+  gender:getField(row,["gender"]),
+  year:getField(row,["yearofpassing","year","passingyear"]),
+  semester:normaliseSemester(getField(row,["semester"])),
+  programme:getField(row,["programme","programmes","subject"])
+ };
+}
+
+/* --------------------------------------------------
+   LOAD CSV FILES
+-------------------------------------------------- */
+
+async function loadCategory(category) {
+ try {
+  const response = await fetch(category.file);
+
+  if (!response.ok) {
+   throw new Error("File not found");
+  }
+
+  const csvText = await response.text();
+
+  const result = Papa.parse(csvText,{
+   header:true,
+   skipEmptyLines:true,
+   transformHeader:header =>
+    header.trim().toLowerCase().replace(/[^a-z0-9]/g,"")
+  });
+
+  candidateData[category.id] = result.data
+   .map(normaliseCandidate)
+   .filter(c => c.form || c.name);
+
+  const status = document.getElementById(category.id+"-status");
+  if (status) {
+   status.textContent = candidateData[category.id].length +
+    " candidates loaded";
+   status.style.color = "#26945b";
+  }
+
+ } catch(error) {
+  candidateData[category.id] = [];
+
+  const status = document.getElementById(category.id+"-status");
+  if (status) {
+   status.textContent = "File not yet available";
+  }
+
+  const message = document.getElementById(category.id+"-message");
+  if (message) {
+   message.textContent = "Candidate data file is not available yet.";
+  }
+ }
+}
+
+/* --------------------------------------------------
+   CREATE CATEGORY SECTIONS
+-------------------------------------------------- */
+
+function createSections() {
+ const container = document.getElementById("candidateSections");
+
+ categories.forEach(category => {
+  const section = document.createElement("section");
+  section.className = "list-section";
+  section.id = category.id+"-list";
+
+  section.innerHTML = `
+   <h2>${escapeHTML(category.name)} – Candidate Lists</h2>
+   <p class="list-intro">
+    Search, filter and download the consolidated or programme-wise list.
+   </p>
+
+   <div class="filters">
+    <input type="search" id="${category.id}-search"
+     placeholder="Search by form number or name"
+     aria-label="Search candidates">
+
+    <select id="${category.id}-programme">
+     <option value="">All Programmes</option>
+    </select>
+
+    <select id="${category.id}-year">
+     <option value="">All Years</option>
+    </select>
+
+    ${category.hasSemester ? `
+     <select id="${category.id}-semester">
+      <option value="">All Semesters</option>
+     </select>
+    ` : ""}
+   </div>
+
+   <div class="downloads">
+    <button class="btn" onclick="downloadFiltered('${category.id}')">
+     Download Displayed List (CSV)
+    </button>
+    <button class="btn" onclick="downloadProgrammeZip('${category.id}')">
+     Download Programme-wise Lists (ZIP)
+    </button>
+   </div>
+
+   <p class="count" id="${category.id}-count">Loading candidates...</p>
+   <p class="loading" id="${category.id}-message"></p>
+
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Form No.</th>
+       <th>Name</th>
+       <th>Gender</th>
+       <th>Year of Passing</th>
+       ${category.hasSemester ? "<th>Semester</th>" : ""}
+       <th>Programme</th>
+      </tr>
+     </thead>
+     <tbody id="${category.id}-table"></tbody>
+    </table>
+   </div>
+  `;
+
+  container.appendChild(section);
+
+  ["search","programme","year"].forEach(field => {
+   document.getElementById(category.id+"-"+field)
+    .addEventListener("input",() => displayCandidates(category.id));
+  });
+
+  if (category.hasSemester) {
+   document.getElementById(category.id+"-semester")
+    .addEventListener("change",() => displayCandidates(category.id));
+  }
+ });
+}
+
+/* --------------------------------------------------
+   POPULATE FILTER OPTIONS
+-------------------------------------------------- */
+
+function populateFilters(category) {
+ const data = candidateData[category.id] || [];
+
+ const programmeSelect = document.getElementById(category.id+"-programme");
+ const yearSelect = document.getElementById(category.id+"-year");
+
+ const programmes = [...new Set(data.map(c => c.programme).filter(Boolean))].sort();
+ const years = [...new Set(data.map(c => c.year).filter(Boolean))].sort();
+
+ programmes.forEach(value => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = value;
+  programmeSelect.appendChild(option);
+ });
+
+ years.forEach(value => {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = value;
+  yearSelect.appendChild(option);
+ });
+
+ if (category.hasSemester) {
+  const semesterSelect = document.getElementById(category.id+"-semester");
+  const semesters = [...new Set(data.map(c => c.semester).filter(Boolean))]
+   .sort((a,b) => a.localeCompare(b,undefined,{numeric:true}));
+
+  semesters.forEach(value => {
+   const option = document.createElement("option");
+   option.value = value;
+   option.textContent = value+" Semester";
+   semesterSelect.appendChild(option);
+  });
+ }
+}
+
+/* --------------------------------------------------
+   FILTER CANDIDATES
+-------------------------------------------------- */
+
+function getFilteredCandidates(id) {
+ const search = document.getElementById(id+"-search").value.toLowerCase();
+ const programme = document.getElementById(id+"-programme").value;
+ const year = document.getElementById(id+"-year").value;
+
+ const category = categories.find(c => c.id === id);
+ const semester = category.hasSemester
+  ? document.getElementById(id+"-semester").value : "";
+
+ return (candidateData[id] || []).filter(c =>
+  (c.name.toLowerCase().includes(search) ||
+   c.form.toLowerCase().includes(search)) &&
+  (!programme || c.programme === programme) &&
+  (!year || c.year === year) &&
+  (!semester || c.semester === semester)
+ );
+}
+
+/* --------------------------------------------------
+   DISPLAY CANDIDATES
+-------------------------------------------------- */
+
+function displayCandidates(id) {
+ const category = categories.find(c => c.id === id);
+ const filtered = getFilteredCandidates(id);
+
+ const tbody = document.getElementById(id+"-table");
+ const count = document.getElementById(id+"-count");
+
+ count.textContent = "Showing " + filtered.length + " of " +
+  (candidateData[id] || []).length + " candidates.";
+
+ if (!filtered.length) {
+  tbody.innerHTML = `<tr><td colspan="${category.hasSemester ? 6 : 5}" class="empty">No candidates found.</td></tr>`;
+  return;
+ }
+
+ tbody.innerHTML = filtered.map(c => `
+  <tr>
+   <td>${escapeHTML(c.form)}</td>
+   <td>${escapeHTML(c.name)}</td>
+   <td>${escapeHTML(c.gender)}</td>
+   <td>${escapeHTML(c.year)}</td>
+   ${category.hasSemester ? `<td>${escapeHTML(c.semester)}</td>` : ""}
+   <td>${escapeHTML(c.programme)}</td>
+  </tr>
+ `).join("");
+}
+
+/* --------------------------------------------------
+   CSV DOWNLOAD
+-------------------------------------------------- */
+
+function downloadCSVRows(rows, filename, hasSemester) {
+ const headings = ["Form No.","Name","Gender","Year of Passing"];
+
+ if (hasSemester) headings.push("Semester");
+
+ headings.push("Programme");
+
+ const data = rows.map(c => {
+  const row = [c.form,c.name,c.gender,c.year];
+  if (hasSemester) row.push(c.semester);
+  row.push(c.programme);
+  return row;
+ });
+
+ const csv = "\uFEFF" + Papa.unparse([headings,...data]);
+ const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = filename;
+ link.click();
+
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function downloadFiltered(id) {
+ const category = categories.find(c => c.id === id);
+ const rows = getFilteredCandidates(id);
+
+ if (!rows.length) {
+  alert("There are no candidates to download.");
+  return;
+ }
+
+ downloadCSVRows(rows,id+"-candidate-list.csv",category.hasSemester);
+}
+
+/* --------------------------------------------------
+   ZIP: SEPARATE CSV FILE FOR EACH PROGRAMME
+-------------------------------------------------- */
+
+async function downloadProgrammeZip(id) {
+ const category = categories.find(c => c.id === id);
+ const rows = getFilteredCandidates(id);
+
+ if (!rows.length) {
+  alert("There are no candidates to download.");
+  return;
+ }
+
+ if (typeof JSZip === "undefined") {
+  alert("The ZIP library could not be loaded. Please check your internet connection.");
+  return;
+ }
+
+ const zip = new JSZip();
+
+ const programmes = [...new Set(rows.map(c => c.programme).filter(Boolean))];
+
+ programmes.forEach(programme => {
+  const programmeRows = rows.filter(c => c.programme === programme);
+  const headings = ["Form No.","Name","Gender","Year of Passing"];
+
+  if (category.hasSemester) headings.push("Semester");
+  headings.push("Programme");
+
+  const data = programmeRows.map(c => {
+   const r = [c.form,c.name,c.gender,c.year];
+   if (category.hasSemester) r.push(c.semester);
+   r.push(c.programme);
+   return r;
+  });
+
+  const csv = "\uFEFF" + Papa.unparse([headings,...data]);
+
+  const safeName = programme.replace(/[\\/:*?"<>|]/g,"_");
+  zip.file(safeName+".csv",csv);
+ });
+
+ const blob = await zip.generateAsync({type:"blob"});
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = id+"-programme-wise-lists.zip";
+ link.click();
+
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+/* --------------------------------------------------
+   QUICK LINKS FOR UG BATCHES
+-------------------------------------------------- */
+
+document.querySelectorAll(".batch-link").forEach(link => {
+ link.addEventListener("click",() => {
+  const id = link.dataset.category;
+
+  document.getElementById(id+"-year").value = link.dataset.year;
+  document.getElementById(id+"-semester").value = link.dataset.semester;
+
+  displayCandidates(id);
+ });
+});
+
+/* --------------------------------------------------
+   START WEBSITE
+-------------------------------------------------- */
+
+async function initialiseWebsite() {
+ createSections();
+
+ await Promise.all(categories.map(loadCategory));
+
+ categories.forEach(category => {
+  populateFilters(category);
+  displayCandidates(category.id);
+ });
+}
+
+initialiseWebsite();
+</script>
+
+</body>
+</html>
+```
