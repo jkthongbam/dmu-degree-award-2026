@@ -471,8 +471,9 @@ filtered.sort((a, b) =>
   return;
  }
 
- tbody.innerHTML = filtered.map(c => `
+ tbody.innerHTML = filtered.map((c, index) => `
   <tr>
+  <td>${index + 1}</td>
    <td>${escapeHTML(c.form)}</td>
    <td>${escapeHTML(c.name)}</td>
    <td>${escapeHTML(c.gender)}</td>
