@@ -491,14 +491,14 @@ filtered.sort((a, b) =>
 -------------------------------------------------- */
 
 function downloadCSVRows(rows, filename, hasSemester) {
- const headings = ["Form No.","Name","Gender","Year of Passing"];
+ const headings = ["Sl. No.","Form No.","Name","Gender","Year of Passing"];
 
  if (hasSemester) headings.push("Semester");
 
  headings.push("Programme");
 
- const data = rows.map(c => {
-  const row = [c.form,c.name,c.gender,c.year];
+const data = rows.map((c, index) => {
+  const row = [index + 1,c.form,c.name,c.gender,c.year];
   if (hasSemester) row.push(c.semester);
   row.push(c.programme);
   return row;
