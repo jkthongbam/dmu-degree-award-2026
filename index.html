@@ -59,6 +59,23 @@ h2{color:var(--navy);font-size:23px;margin:0}
 .notice p{color:var(--muted);font-size:13px;margin:5px 0 0}
 .list-section{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:24px;scroll-margin-top:20px}
 .list-section h2{margin-bottom:5px}
+ .toggle-btn{
+ background:#edf3f9;
+ color:var(--navy);
+ border:1px solid var(--line);
+ padding:10px 16px;
+ border-radius:7px;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:12px 0;
+}
+.toggle-btn:hover{
+ background:#e3ebf5;
+}
+.list-content{
+ display:none;
+}
 .list-intro{color:var(--muted);font-size:13px;margin:0 0 18px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:18px 0}
 .filters input,.filters select{width:100%;min-width:0;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px;background:white;color:var(--ink)}
@@ -319,6 +336,14 @@ function createSections() {
 
   section.innerHTML = `
    <h2>${escapeHTML(category.name)} – Candidate Lists</h2>
+
+   <button class="toggle-btn"
+    onclick="toggleCandidateList('${category.id}',this)">
+    Show Candidate Lists ▼
+   </button>
+
+   <div class="list-content" id="${category.id}-content">
+
    <p class="list-intro">
     Search, filter and download the consolidated or programme-wise list.
    </p>
@@ -367,9 +392,10 @@ function createSections() {
        ${category.hasSemester ? "<th>Semester</th>" : ""}
        <th>Programme</th>
       </tr>
-     </thead>
+    </thead>
      <tbody id="${category.id}-table"></tbody>
     </table>
+   </div>
    </div>
   `;
 
@@ -386,7 +412,17 @@ function createSections() {
   }
  });
 }
+function toggleCandidateList(id,button) {
+ const content = document.getElementById(id+"-content");
 
+ if (content.style.display === "none") {
+  content.style.display = "block";
+  button.textContent = "Hide Candidate Lists ▲";
+ } else {
+  content.style.display = "none";
+  button.textContent = "Show Candidate Lists ▼";
+ }
+}
 /* --------------------------------------------------
    POPULATE FILTER OPTIONS
 -------------------------------------------------- */
