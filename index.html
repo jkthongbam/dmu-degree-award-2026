@@ -285,8 +285,13 @@ footer{background:var(--navy2);color:#d9e3ee;padding:24px}
  <p><strong>Task:</strong> Preparation and management of award distribution.</p>
 
  <h3>Composition of the Sub-committee</h3>
+ <button class="toggle-btn" onclick="toggleMasterCommittee(this)">
+ Show Master Committee List ▼
+</button>
+
+<div id="master-committee-content" style="display:none;">
  <div class="table-wrap">
- <table>
+  <table>
   <thead>
    <tr>
     <th>Sl. No.</th>
@@ -335,6 +340,7 @@ footer{background:var(--navy2);color:#d9e3ee;padding:24px}
    <tr><td>37</td><td>Chingakham Robin Singh</td><td>MTS</td><td>Member</td></tr>
   </tbody>
  </table>
+ </div>
 </div>
 </section>
 </main>
