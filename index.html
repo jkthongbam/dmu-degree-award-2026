@@ -156,7 +156,22 @@ h2{color:var(--navy);font-size:23px;margin:0}
 }
 .list-intro{color:var(--muted);font-size:13px;margin:0 0 18px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:22px 0}
-.filters input,.filters select{width:100%;min-width:0;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px;background:white;color:var(--ink)}
+.filters input,.filters select{
+ width:100%;
+ min-width:0;
+ padding:11px;
+ border:1px solid #b8c5d3;
+ border-radius:7px;
+ font-size:14px;
+ background:white;
+ color:var(--ink);
+}
+
+.filters input:focus,.filters select:focus{
+ outline:none;
+ border-color:var(--gold);
+ box-shadow:0 0 0 2px rgba(200,166,91,.18);
+}
 .downloads{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
 .count{font-size:13px;color:var(--muted);margin:12px 0}
 .table-wrap{overflow-x:auto}
