@@ -603,6 +603,17 @@ function toggleMasterCommittee(button) {
   button.textContent = "Show Master Committee List ▼";
  }
 }
+ function toggleSubCommittee(id, button) {
+ const content = document.getElementById(id + "-content");
+
+ if (getComputedStyle(content).display === "none") {
+  content.style.display = "block";
+  button.textContent = "Hide Members ▲";
+ } else {
+  content.style.display = "none";
+  button.textContent = "Show Members ▼";
+ }
+}
 /* --------------------------------------------------
    POPULATE FILTER OPTIONS
 -------------------------------------------------- */
