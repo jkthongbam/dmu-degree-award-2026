@@ -715,7 +715,46 @@ async function initialiseWebsite() {
   displayCandidates(category.id);
  });
 }
+function viewToppersList() {
+ const category = document.getElementById("toppers-category").value;
 
+ if (!category) {
+  alert("Please select a category.");
+  return;
+ }
+
+ const files = {
+  bvoc: "bvoc-toppers.pdf",
+  mvoc: "mvoc-toppers.pdf",
+  pg: "pg-toppers.pdf",
+  ug3: "ug-3year-toppers.pdf",
+  ug4: "ug-4year-toppers.pdf"
+ };
+
+ window.open("assets/toppers/" + files[category], "_blank");
+}
+
+function downloadToppersList() {
+ const category = document.getElementById("toppers-category").value;
+
+ if (!category) {
+  alert("Please select a category.");
+  return;
+ }
+
+ const files = {
+  bvoc: "bvoc-toppers.pdf",
+  mvoc: "mvoc-toppers.pdf",
+  pg: "pg-toppers.pdf",
+  ug3: "ug-3year-toppers.pdf",
+  ug4: "ug-4year-toppers.pdf"
+ };
+
+ const link = document.createElement("a");
+ link.href = "assets/toppers/" + files[category];
+ link.download = files[category];
+ link.click();
+}
 initialiseWebsite();
 </script>
 
