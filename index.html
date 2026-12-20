@@ -468,7 +468,7 @@ function createSections() {
 function toggleCandidateList(id,button) {
  const content = document.getElementById(id+"-content");
 
- if (content.style.display === "none") {
+ if (getComputedStyle(content).display === "none") {
   content.style.display = "block";
   button.textContent = "Hide Candidate Lists ▲";
  } else {
