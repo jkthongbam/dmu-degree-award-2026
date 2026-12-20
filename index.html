@@ -809,6 +809,17 @@ function toggleMasterCommittee(button) {
   button.textContent = "Show Members ▼";
  }
 }
+ function toggleDegreeAward(button) {
+ const content = document.getElementById("degree-award-content");
+
+ if (getComputedStyle(content).display === "none") {
+  content.style.display = "block";
+  button.textContent = "Hide Committee Details ▲";
+ } else {
+  content.style.display = "none";
+  button.textContent = "Show Committee Details ▼";
+ }
+}
 /* --------------------------------------------------
    POPULATE FILTER OPTIONS
 -------------------------------------------------- */
