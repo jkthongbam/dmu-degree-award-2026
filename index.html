@@ -1276,11 +1276,15 @@ async function downloadProgrammeWordZip(id) {
 
    const filename = (safeName || "Programme") + ".docx";
 
-   const blob = await createWordBlob(
+   const blob = await downloadWordRows(
     grouped[programme],
+    filename,
     category.hasSemester,
-    category.name + " – " + programme + " – Candidate List"
-   );
+    category.name + " – " + programme + " – Candidate List",
+    true
+);
+
+if (!blob) return;
 
    zip.file(filename, blob);
   }
