@@ -1303,13 +1303,7 @@ async function downloadProgrammeWordZip(id) {
   alert("The programme-wise Word ZIP could not be generated.");
  }
 }
- await downloadWordRows(
-  rows,
-  id + "-candidate-list.docx",
-  category.hasSemester,
-  category.name + " – Candidate List"
- );
-}
+
 /* --------------------------------------------------
    ZIP: SEPARATE CSV FILE FOR EACH PROGRAMME
 -------------------------------------------------- */
