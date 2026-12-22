@@ -217,6 +217,21 @@ table:has(tbody[id$="-table"]) th:nth-child(3),
 table:has(tbody[id$="-table"]) td:nth-child(3){
   min-width:240px;
 }
+ /* Centre-align selected candidate table columns */
+table:has(tbody[id$="-table"]) th:nth-child(1),
+table:has(tbody[id$="-table"]) td:nth-child(1),
+table:has(tbody[id$="-table"]) th:nth-child(4),
+table:has(tbody[id$="-table"]) td:nth-child(4),
+table:has(tbody[id$="-table"]) th:nth-child(5),
+table:has(tbody[id$="-table"]) td:nth-child(5),
+table:has(tbody[id$="-table"]) th:nth-child(6),
+table:has(tbody[id$="-table"]) td:nth-child(6){
+  text-align:center;
+}
+
+tbody tr:nth-child(even){
+  background:#f7f9fc;
+}
 tbody tr:nth-child(even){
   background:#f7f9fc;
 }
