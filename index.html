@@ -1173,7 +1173,16 @@ async function downloadWordFiltered(id) {
   alert("There are no candidates to download.");
   return;
  }
- async function downloadProgrammeWordZip(id) {
+
+ downloadWordRows(
+  rows,
+  id + "-candidate-list.docx",
+  category.hasSemester,
+  category.name + " – Candidate List"
+ );
+}
+
+async function downloadProgrammeWordZip(id) {
 
  if (typeof JSZip === "undefined") {
   alert("The ZIP library could not be loaded.");
