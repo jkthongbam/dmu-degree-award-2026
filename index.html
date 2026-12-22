@@ -1111,7 +1111,7 @@ async function downloadWordRows(rows, filename, hasSemester, title) {
   }
  });
 
- const document = new docx.Document({
+ const wordDoc = new docx.Document({
   sections: [{
    properties: {
     page: {
@@ -1145,7 +1145,7 @@ async function downloadWordRows(rows, filename, hasSemester, title) {
  });
 
  try {
-  const blob = await docx.Packer.toBlob(document);
+const blob = await docx.Packer.toBlob(wordDoc);
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
 
