@@ -207,7 +207,16 @@ td{
   padding:11px 12px;
   border-bottom:1px solid var(--line);
 }
+/* Candidate table column widths */
+table:has(tbody[id$="-table"]) th:nth-child(1),
+table:has(tbody[id$="-table"]) td:nth-child(1){
+  width:65px;
+}
 
+table:has(tbody[id$="-table"]) th:nth-child(3),
+table:has(tbody[id$="-table"]) td:nth-child(3){
+  min-width:240px;
+}
 tbody tr:nth-child(even){
   background:#f7f9fc;
 }
