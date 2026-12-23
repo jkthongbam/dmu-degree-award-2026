@@ -1114,6 +1114,36 @@ async function downloadWordRows(rows, filename, hasSemester, title, returnBlob =
   }
  });
 
+  const footer = new docx.Footer({
+  children: [
+   new docx.Paragraph({
+    alignment: docx.AlignmentType.CENTER,
+    children: [
+     new docx.TextRun({
+      text: "Page ",
+      font: "Arial",
+      size: 18
+     }),
+     new docx.TextRun({
+      children: [docx.PageNumber.CURRENT],
+      font: "Arial",
+      size: 18
+     }),
+     new docx.TextRun({
+      text: " of ",
+      font: "Arial",
+      size: 18
+     }),
+     new docx.TextRun({
+      children: [docx.PageNumber.TOTAL_PAGES],
+      font: "Arial",
+      size: 18
+     })
+    ]
+   })
+  ]
+ });
+
  const wordDoc = new docx.Document({
   sections: [{
    properties: {
@@ -1128,6 +1158,9 @@ async function downloadWordRows(rows, filename, hasSemester, title, returnBlob =
       right: 720
      }
     }
+   },
+   footers: {
+    default: footer
    },
    children: [
     new docx.Paragraph({
