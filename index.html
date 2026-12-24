@@ -687,7 +687,9 @@ function normaliseCandidate(row) {
   gender:getField(row,["gender"]),
   year:getField(row,["yearofpassing","year","passingyear"]),
   semester:normaliseSemester(getField(row,["semester"])),
-  programme:getField(row,["programme","programmes","subject"])
+  programme:getField(row,["programme","programmes","subject"]),
+  eligibility:getField(row,["eligibilitystatus"]).toLowerCase(),
+  reason:getField(row,["reasonsforineligibility"])
  };
 }
 
