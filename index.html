@@ -950,7 +950,7 @@ function getFilteredCandidates(id) {
   ? document.getElementById(id+"-semester").value : "";
 
  return (candidateData[id] || []).filter(c =>
-  c.eligibility === "eligible" &&
+  (id !== "ug" || c.eligibility === "eligible") &&
   (c.name.toLowerCase().includes(search) ||
    c.form.toLowerCase().includes(search)) &&
   (!programme || c.programme === programme) &&
