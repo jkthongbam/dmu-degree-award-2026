@@ -867,12 +867,15 @@ function createSections() {
    document.getElementById(category.id+"-semester")
     .addEventListener("change",() => displayCandidates(category.id));
   }
+
+  if (category.id === "ug") {
+   document.getElementById("ug-ineligible-search")
+    .addEventListener("input", displayIneligibleCandidates);
+  }
+
  });
 }
- if (category.id === "ug") {
- document.getElementById("ug-ineligible-search")
-  .addEventListener("input", displayIneligibleCandidates);
-}
+
 function toggleCandidateList(id,button) {
  const content = document.getElementById(id+"-content");
 
