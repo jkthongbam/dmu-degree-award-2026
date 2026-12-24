@@ -1584,8 +1584,8 @@ async function initialiseWebsite() {
  populateFilters(category);
  displayCandidates(category.id);
 
- if (category.id === "ug") {
-  displayIneligibleCandidates();
+ if (["ug", "pg"].includes(category.id)) {
+  displayIneligibleCandidates(category.id);
  }
 });
 }
