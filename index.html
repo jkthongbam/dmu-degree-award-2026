@@ -820,27 +820,29 @@ function createSections() {
      <tbody id="${category.id}-table"></tbody>
     </table>
    </div>
-   ${category.id === "ug" ? `
+   ${["ug", "pg"].includes(category.id) ? `
    <hr style="margin:30px 0;">
-   <h3>UG – Ineligible Candidates</h3>
+   <h3>${category.id.toUpperCase()} – Ineligible Candidates</h3>
    <p class="list-intro">
     Candidates marked as ineligible, with reasons for ineligibility.
    </p>
 
    <div class="filters">
-    <input type="search" id="ug-ineligible-search"
+    <input type="search" id="${category.id}-ineligible-search"
      placeholder="Search by form number or name"
      aria-label="Search ineligible candidates">
    </div>
- <div class="downloads">
-    <button class="btn" onclick="downloadIneligibleCSV()">
+
+   <div class="downloads">
+    <button class="btn" onclick="downloadIneligibleCSV('${category.id}')">
      Download Ineligible List (CSV)
     </button>
-    <button class="btn" onclick="downloadIneligibleWord()">
- Download Ineligible List (Word)
-</button>
+    <button class="btn" onclick="downloadIneligibleWord('${category.id}')">
+     Download Ineligible List (Word)
+    </button>
    </div>
-   <p class="count" id="ug-ineligible-count"></p>
+
+   <p class="count" id="${category.id}-ineligible-count"></p>
 
    <div class="table-wrap">
     <table>
@@ -851,12 +853,12 @@ function createSections() {
        <th>Name</th>
        <th>Gender</th>
        <th>Year of Passing</th>
-       <th>Semester</th>
+       ${category.hasSemester ? "<th>Semester</th>" : ""}
        <th>Programme</th>
        <th>Reason for Ineligibility</th>
       </tr>
      </thead>
-     <tbody id="ug-ineligible-table"></tbody>
+     <tbody id="${category.id}-ineligible-table"></tbody>
     </table>
    </div>
    ` : ""}
@@ -875,9 +877,9 @@ function createSections() {
     .addEventListener("change",() => displayCandidates(category.id));
   }
 
-  if (category.id === "ug") {
-   document.getElementById("ug-ineligible-search")
-    .addEventListener("input", displayIneligibleCandidates);
+  if (["ug", "pg"].includes(category.id)) {
+   document.getElementById(category.id + "-ineligible-search")
+    .addEventListener("input", () => displayIneligibleCandidates(category.id));
   }
 
  });
