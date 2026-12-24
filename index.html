@@ -1221,7 +1221,7 @@ if (includeReason) headings.push("Reason for Ineligibility");
   if (hasSemester) values.push(c.semester);
 
   values.push(c.programme);
-
+if (includeReason) values.push(c.reason);
   return new docx.TableRow({
    children: values.map(v => makeCell(v)),
    cantSplit: true
