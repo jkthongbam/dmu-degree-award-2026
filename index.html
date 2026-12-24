@@ -1129,8 +1129,11 @@ function downloadCSVRows(rows, filename, hasSemester, includeReason = false) {
 
  setTimeout(() => URL.revokeObjectURL(url),1000);
 }
-function downloadIneligibleCSV() {
- const rows = (candidateData.ug || [])
+function downloadIneligibleCSV(id) {
+ const category = categories.find(c => c.id === id);
+ if (!category) return;
+
+ const rows = (candidateData[id] || [])
   .filter(c => c.eligibility === "ineligible")
   .sort((a, b) =>
    a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
@@ -1143,8 +1146,8 @@ function downloadIneligibleCSV() {
 
  downloadCSVRows(
   rows,
-  "ug-ineligible-candidates.csv",
-  true,
+  id + "-ineligible-candidates.csv",
+  category.hasSemester,
   true
  );
 }
