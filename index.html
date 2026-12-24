@@ -1082,17 +1082,24 @@ function displayIneligibleCandidates() {
    CSV DOWNLOAD
 -------------------------------------------------- */
 
-function downloadCSVRows(rows, filename, hasSemester) {
+function downloadCSVRows(rows, filename, hasSemester, includeReason = false) {
  const headings = ["Sl. No.","Form No.","Name","Gender","Year of Passing"];
 
  if (hasSemester) headings.push("Semester");
 
  headings.push("Programme");
 
-const data = rows.map((c, index) => {
+ if (includeReason) headings.push("Reason for Ineligibility");
+
+ const data = rows.map((c, index) => {
   const row = [index + 1,c.form,c.name,c.gender,c.year];
+
   if (hasSemester) row.push(c.semester);
+
   row.push(c.programme);
+
+  if (includeReason) row.push(c.reason);
+
   return row;
  });
 
