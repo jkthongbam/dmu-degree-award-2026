@@ -1152,7 +1152,7 @@ function downloadFiltered(id) {
    WORD DOCUMENT DOWNLOAD
 -------------------------------------------------- */
 
-async function downloadWordRows(rows, filename, hasSemester, title, returnBlob = false) {
+async function downloadWordRows(rows, filename, hasSemester, title, returnBlob = false, includeReason = false) {
 
  if (typeof docx === "undefined") {
   alert("The Word document library could not be loaded.");
@@ -1168,6 +1168,10 @@ async function downloadWordRows(rows, filename, hasSemester, title, returnBlob =
  ];
 
  if (hasSemester) headings.push("Semester");
+
+headings.push("Programme");
+
+if (includeReason) headings.push("Reason for Ineligibility");
 
  headings.push("Programme");
 
