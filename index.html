@@ -1333,8 +1333,11 @@ const blob = await docx.Packer.toBlob(wordDoc);
   alert("The Word document could not be generated.");
  }
 }
-async function downloadIneligibleWord() {
- const rows = (candidateData.ug || [])
+async function downloadIneligibleWord(id) {
+ const category = categories.find(c => c.id === id);
+ if (!category) return;
+
+ const rows = (candidateData[id] || [])
   .filter(c => c.eligibility === "ineligible")
   .sort((a, b) =>
    a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
@@ -1347,9 +1350,9 @@ async function downloadIneligibleWord() {
 
  await downloadWordRows(
   rows,
-  "ug-ineligible-candidates.docx",
-  true,
-  "UG – Ineligible Candidates",
+  id + "-ineligible-candidates.docx",
+  category.hasSemester,
+  category.name + " – Ineligible Candidates",
   false,
   true
  );
