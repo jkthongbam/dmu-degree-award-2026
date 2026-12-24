@@ -1319,7 +1319,27 @@ const blob = await docx.Packer.toBlob(wordDoc);
   alert("The Word document could not be generated.");
  }
 }
+async function downloadIneligibleWord() {
+ const rows = (candidateData.ug || [])
+  .filter(c => c.eligibility === "ineligible")
+  .sort((a, b) =>
+   a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+  );
 
+ if (!rows.length) {
+  alert("There are no ineligible candidates to download.");
+  return;
+ }
+
+ await downloadWordRows(
+  rows,
+  "ug-ineligible-candidates.docx",
+  true,
+  "UG – Ineligible Candidates",
+  false,
+  true
+ );
+}
 async function downloadWordFiltered(id) {
  const category = categories.find(c => c.id === id);
  const rows = getFilteredCandidates(id);
