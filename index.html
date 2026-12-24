@@ -897,7 +897,10 @@ function toggleMasterCommittee(button) {
 -------------------------------------------------- */
 
 function populateFilters(category) {
- const data = candidateData[category.id] || [];
+ const allData = candidateData[category.id] || [];
+const data = category.id === "ug"
+ ? allData.filter(c => c.eligibility === "eligible")
+ : allData;
 
  const programmeSelect = document.getElementById(category.id+"-programme");
  const yearSelect = document.getElementById(category.id+"-year");
