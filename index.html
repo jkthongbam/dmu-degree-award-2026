@@ -947,13 +947,14 @@ function getFilteredCandidates(id) {
   ? document.getElementById(id+"-semester").value : "";
 
  return (candidateData[id] || []).filter(c =>
+  c.eligibility === "eligible" &&
   (c.name.toLowerCase().includes(search) ||
    c.form.toLowerCase().includes(search)) &&
   (!programme || c.programme === programme) &&
   (!year || c.year === year) &&
- (!semester || c.semester === semester)
+  (!semester || c.semester === semester)
  ).sort((a, b) =>
-    a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+  a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
  );
 }
 
