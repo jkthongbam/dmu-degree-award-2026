@@ -869,6 +869,10 @@ function createSections() {
   }
  });
 }
+ if (category.id === "ug") {
+ document.getElementById("ug-ineligible-search")
+  .addEventListener("input", displayIneligibleCandidates);
+}
 function toggleCandidateList(id,button) {
  const content = document.getElementById(id+"-content");
 
@@ -1027,7 +1031,49 @@ filtered.sort((a, b) =>
   </tr>
  `).join("");
 }
+function displayIneligibleCandidates() {
+ const search = document.getElementById("ug-ineligible-search")
+  .value.toLowerCase();
 
+ const rows = (candidateData.ug || [])
+  .filter(c =>
+   c.eligibility === "ineligible" &&
+   (c.name.toLowerCase().includes(search) ||
+    c.form.toLowerCase().includes(search))
+  )
+  .sort((a, b) =>
+   a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+  );
+
+ const tbody = document.getElementById("ug-ineligible-table");
+ const count = document.getElementById("ug-ineligible-count");
+
+ const total = (candidateData.ug || [])
+  .filter(c => c.eligibility === "ineligible").length;
+
+ count.textContent = "Showing " + rows.length +
+  " of " + total + " ineligible candidates.";
+
+ if (!rows.length) {
+  tbody.innerHTML = `
+   <tr><td colspan="8" class="empty">No ineligible candidates found.</td></tr>
+  `;
+  return;
+ }
+
+ tbody.innerHTML = rows.map((c, index) => `
+  <tr>
+   <td>${index + 1}</td>
+   <td>${escapeHTML(c.form)}</td>
+   <td>${escapeHTML(c.name)}</td>
+   <td>${escapeHTML(c.gender)}</td>
+   <td>${escapeHTML(c.year)}</td>
+   <td>${escapeHTML(c.semester)}</td>
+   <td>${escapeHTML(c.programme)}</td>
+   <td>${escapeHTML(c.reason)}</td>
+  </tr>
+ `).join("");
+}
 /* --------------------------------------------------
    CSV DOWNLOAD
 -------------------------------------------------- */
@@ -1467,9 +1513,13 @@ async function initialiseWebsite() {
  await Promise.all(categories.map(loadCategory));
 
  categories.forEach(category => {
-  populateFilters(category);
-  displayCandidates(category.id);
- });
+ populateFilters(category);
+ displayCandidates(category.id);
+
+ if (category.id === "ug") {
+  displayIneligibleCandidates();
+ }
+});
 }
 function viewToppersList() {
  const category = document.getElementById("toppers-category").value;
