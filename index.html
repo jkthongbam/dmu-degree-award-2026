@@ -713,7 +713,9 @@ async function loadCategory(category) {
    transformHeader:header =>
     header.trim().toLowerCase().replace(/[^a-z0-9]/g,"")
   });
-
+console.log("CSV headers:", result.meta.fields);
+console.log("First CSV row:", result.data[0]);
+console.log("First row reason:", result.data[0]?.reasonsforineligibility);
   candidateData[category.id] = result.data
    .map(normaliseCandidate)
    .filter(c => c.form || c.name);
