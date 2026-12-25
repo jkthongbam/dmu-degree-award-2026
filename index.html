@@ -958,7 +958,17 @@ function toggleCandidateList(id,button) {
   button.textContent = "Show Candidate Lists ▼";
  }
 }
+function toggleRectification(id, button) {
+ const content = document.getElementById("rect-" + id);
 
+ if (getComputedStyle(content).display === "none") {
+  content.style.display = "block";
+  button.textContent = "Hide List ▲";
+ } else {
+  content.style.display = "none";
+  button.textContent = "Show List ▼";
+ }
+}
 function toggleMasterCommittee(button) {
  const content = document.getElementById("master-committee-content");
 
