@@ -900,13 +900,37 @@ const rectificationSection = document.createElement("section");
    <strong>Last date for rectification:</strong> To be announced
   </p>
 
-  <div id="rectification-categories">
    <h3>1. PG</h3>
-   <h3>2. UG – Arts</h3>
-   <h3>3. UG – Science</h3>
-   <h3>4. UG – Commerce &amp; Law</h3>
-   <h3>5. M.Voc. &amp; B.Voc.</h3>
-  </div>
+ <button class="toggle-btn" onclick="toggleRectification('pg')">
+  Show List ▼
+ </button>
+ <div id="rect-pg" style="display:none;"></div>
+
+ <h3>2. UG – Arts</h3>
+ <button class="toggle-btn" onclick="toggleRectification('ug-arts')">
+  Show List ▼
+ </button>
+ <div id="rect-ug-arts" style="display:none;"></div>
+
+ <h3>3. UG – Science</h3>
+ <button class="toggle-btn" onclick="toggleRectification('ug-science')">
+  Show List ▼
+ </button>
+ <div id="rect-ug-science" style="display:none;"></div>
+
+ <h3>4. UG – Commerce &amp; Law</h3>
+ <button class="toggle-btn" onclick="toggleRectification('ug-commerce-law')">
+  Show List ▼
+ </button>
+ <div id="rect-ug-commerce-law" style="display:none;"></div>
+
+ <h3>5. M.Voc. &amp; B.Voc.</h3>
+ <button class="toggle-btn" onclick="toggleRectification('mvoc-bvoc')">
+  Show List ▼
+ </button>
+ <div id="rect-mvoc-bvoc" style="display:none;"></div>
+
+</div>
  `;
 
  container.appendChild(rectificationSection);
