@@ -884,7 +884,33 @@ function createSections() {
 
  });
 }
+ const rectificationSection = document.createElement("section");
+ rectificationSection.className = "list-section";
+ rectificationSection.id = "rectification-section";
 
+ rectificationSection.innerHTML = `
+  <h2>Candidate Lists Requiring Rectification</h2>
+
+  <p class="list-intro">
+   Candidates listed below are required to rectify the discrepancies
+   indicated against their names by contacting the designated person
+   or section of the Examination Branch on or before the stipulated date.
+  </p>
+
+  <p class="list-intro">
+   <strong>Last date for rectification:</strong> To be announced
+  </p>
+
+  <div id="rectification-categories">
+   <h3>1. PG</h3>
+   <h3>2. UG – Arts</h3>
+   <h3>3. UG – Science</h3>
+   <h3>4. UG – Commerce &amp; Law</h3>
+   <h3>5. M.Voc. &amp; B.Voc.</h3>
+  </div>
+ `;
+
+ container.appendChild(rectificationSection);
 function toggleCandidateList(id,button) {
  const content = document.getElementById(id+"-content");
 
