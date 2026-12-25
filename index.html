@@ -877,7 +877,7 @@ function createSections() {
     .addEventListener("change",() => displayCandidates(category.id));
   }
 
-  if (["ug", "pg"].includes(category.id)) {
+ if (["ug", "pg", "mvoc", "bvoc"].includes(category.id)) {
    document.getElementById(category.id + "-ineligible-search")
     .addEventListener("input", () => displayIneligibleCandidates(category.id));
   }
