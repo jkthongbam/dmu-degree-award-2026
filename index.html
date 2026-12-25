@@ -1590,7 +1590,7 @@ async function initialiseWebsite() {
  populateFilters(category);
  displayCandidates(category.id);
 
- if (["ug", "pg"].includes(category.id)) {
+ if (["ug", "pg", "mvoc", "bvoc"].includes(category.id)) {
   displayIneligibleCandidates(category.id);
  }
 });
