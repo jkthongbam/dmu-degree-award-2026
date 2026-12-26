@@ -749,7 +749,7 @@ async function loadCategory(category) {
  /* --------------------------------------------------
    LOAD RECTIFICATION CSV FILES
 -------------------------------------------------- */
-
+const rectificationData = {};
 const rectificationFiles = {
  "ug-arts": "rectification-ug-arts.csv",
  "ug-science": "rectification-ug-science.csv",
@@ -777,7 +777,9 @@ async function loadRectificationLists() {
 
    const rows = result.data.filter(c => c.formno || c.name);
 
-   displayRectificationList(id, rows);
+rectificationData[id] = rows;
+
+displayRectificationList(id, rows);
 
   } catch (error) {
    console.error("Could not load rectification file:", file, error);
