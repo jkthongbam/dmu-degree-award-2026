@@ -1105,8 +1105,11 @@ filtered.sort((a, b) =>
  const tbody = document.getElementById(id+"-table");
  const count = document.getElementById(id+"-count");
 
- count.textContent = "Showing " + filtered.length + " of " +
-  (candidateData[id] || []).length + " candidates.";
+const totalEligible = (candidateData[id] || [])
+  .filter(c => c.eligibility !== "ineligible").length;
+
+count.textContent = "Showing " + filtered.length + " of " +
+  totalEligible + " candidates.";
 
  if (!filtered.length) {
   tbody.innerHTML = `<tr><td colspan="${category.hasSemester ? 6 : 5}" class="empty">No candidates found.</td></tr>`;
