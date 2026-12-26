@@ -786,6 +786,48 @@ displayRectificationList(id, rows);
   }
  }
 }
+ /* --------------------------------------------------
+   RECTIFICATION CSV DOWNLOAD
+-------------------------------------------------- */
+
+function downloadRectificationCSV(id) {
+ const rows = rectificationData[id] || [];
+
+ if (!rows.length) {
+  alert("There are no candidates to download.");
+  return;
+ }
+
+ const headings = [
+  "Sl. No.",
+  "Form No.",
+  "Name",
+  "Programme",
+  "Discrepancy to be Rectified"
+ ];
+
+ const data = rows.map((c, index) => [
+  index + 1,
+  c.formno || "",
+  c.name || "",
+  c.programme || "",
+  c.discrepancytoberectified || ""
+ ]);
+
+ const csv = "\uFEFF" + Papa.unparse([headings, ...data]);
+ const blob = new Blob([csv], {
+  type: "text/csv;charset=utf-8;"
+ });
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = "rectification-" + id + ".csv";
+ link.click();
+
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 /* --------------------------------------------------
    DISPLAY RECTIFICATION LISTS
 -------------------------------------------------- */
@@ -805,6 +847,11 @@ function displayRectificationList(id, rows) {
  );
 
  container.innerHTML = `
+ <button class="download-btn" onclick="downloadRectificationCSV('${id}')">
+   Download CSV
+  </button>
+
+  <table>
   <table>
    <thead>
     <tr>
