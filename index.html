@@ -1751,7 +1751,7 @@ async function initialiseWebsite() {
  createSections();
 
  await Promise.all(categories.map(loadCategory));
-
+await loadRectificationLists();
  categories.forEach(category => {
  populateFilters(category);
  displayCandidates(category.id);
