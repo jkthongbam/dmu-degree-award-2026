@@ -1096,7 +1096,18 @@ function displayRectificationList(id, rows) {
 
 function createSections() {
  const container = document.getElementById("candidateSections");
+const navigation = document.createElement("nav");
+ navigation.className = "section-navigation";
 
+ navigation.innerHTML = `
+  <strong>Go to:</strong>
+  ${categories.map(category =>
+   `<a href="#${category.id}-list">${escapeHTML(category.name)}</a>`
+  ).join(" | ")}
+  | <a href="#rectification-section">Rectification</a>
+ `;
+
+ container.appendChild(navigation);
  categories.forEach(category => {
   const section = document.createElement("section");
   section.className = "list-section";
