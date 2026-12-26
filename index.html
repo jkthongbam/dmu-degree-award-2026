@@ -746,6 +746,45 @@ async function loadCategory(category) {
  }
 }
 
+ /* --------------------------------------------------
+   LOAD RECTIFICATION CSV FILES
+-------------------------------------------------- */
+
+const rectificationFiles = {
+ "ug-arts": "rectification-ug-arts.csv",
+ "ug-science": "rectification-ug-science.csv",
+ "ug-commerce-law": "rectification-ug-commerce-law.csv",
+ "mvoc-bvoc": "rectification-mvoc-bvoc.csv"
+};
+
+async function loadRectificationLists() {
+ for (const [id, file] of Object.entries(rectificationFiles)) {
+  try {
+   const response = await fetch(file);
+
+   if (!response.ok) {
+    throw new Error("File not found");
+   }
+
+   const csvText = await response.text();
+
+   const result = Papa.parse(csvText, {
+    header: true,
+    skipEmptyLines: true,
+    transformHeader: header =>
+     header.trim().toLowerCase().replace(/[^a-z0-9]/g, "")
+   });
+
+   const rows = result.data.filter(c => c.formno || c.name);
+
+   displayRectificationList(id, rows);
+
+  } catch (error) {
+   console.error("Could not load rectification file:", file, error);
+  }
+ }
+}
+
 /* --------------------------------------------------
    CREATE CATEGORY SECTIONS
 -------------------------------------------------- */
