@@ -784,7 +784,49 @@ async function loadRectificationLists() {
   }
  }
 }
+/* --------------------------------------------------
+   DISPLAY RECTIFICATION LISTS
+-------------------------------------------------- */
 
+function displayRectificationList(id, rows) {
+ const container = document.getElementById("rect-" + id);
+ if (!container) return;
+
+ if (!rows.length) {
+  container.innerHTML = "<p>No candidates listed.</p>";
+  return;
+ }
+
+ rows.sort((a, b) =>
+  (a.name || "").localeCompare(b.name || "", undefined,
+   { sensitivity: "base" })
+ );
+
+ container.innerHTML = `
+  <table>
+   <thead>
+    <tr>
+     <th>Sl. No.</th>
+     <th>Form No.</th>
+     <th>Name</th>
+     <th>Programme</th>
+     <th>Discrepancy to be Rectified</th>
+    </tr>
+   </thead>
+   <tbody>
+    ${rows.map((c, index) => `
+     <tr>
+      <td>${index + 1}</td>
+      <td>${escapeHTML(c.formno || "")}</td>
+      <td>${escapeHTML(c.name || "")}</td>
+      <td>${escapeHTML(c.programme || "")}</td>
+      <td>${escapeHTML(c.discrepancytoberectified || "")}</td>
+     </tr>
+    `).join("")}
+   </tbody>
+  </table>
+ `;
+}
 /* --------------------------------------------------
    CREATE CATEGORY SECTIONS
 -------------------------------------------------- */
