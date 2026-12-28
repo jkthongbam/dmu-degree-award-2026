@@ -1141,11 +1141,11 @@ const navigation = document.createElement("nav");
    <h2>${escapeHTML(category.name)} – Candidate Lists</h2>
 
    <button class="toggle-btn"
-    onclick="toggleCandidateList('${category.id}',this)">
-    Show Candidate Lists ▼
-   </button>
+ onclick="toggleEligibleList('${category.id}',this)">
+ Show Eligible List ▼
+</button>
 
-   <div class="list-content" id="${category.id}-content">
+<div class="list-content" id="${category.id}-eligible-content" style="display:none;">
 
    <p class="list-intro">
     Search, filter and download the consolidated or programme-wise list.
@@ -1205,7 +1205,14 @@ const navigation = document.createElement("nav");
      <tbody id="${category.id}-table"></tbody>
     </table>
    </div>
-   ${["ug", "pg", "mvoc", "bvoc"].includes(category.id) ? `
+   </div>
+  ${["ug", "pg", "mvoc", "bvoc"].includes(category.id) ? `
+   <button class="toggle-btn"
+    onclick="toggleIneligibleList('${category.id}',this)">
+    Show Ineligible List ▼
+   </button>
+
+   <div class="list-content" id="${category.id}-ineligible-content" style="display:none;">
    <hr style="margin:30px 0;">
    <h3>${category.id.toUpperCase()} – Ineligible Candidates</h3>
    <p class="list-intro">
@@ -1246,8 +1253,8 @@ const navigation = document.createElement("nav");
      <tbody id="${category.id}-ineligible-table"></tbody>
     </table>
    </div>
+  </div>
    ` : ""}
-   </div>
   `;
 
   container.appendChild(section);
@@ -1354,6 +1361,29 @@ function toggleCandidateList(id,button) {
  } else {
   content.style.display = "none";
   button.textContent = "Show Candidate Lists ▼";
+ }
+}
+ function toggleEligibleList(id, button) {
+ const content = document.getElementById(id + "-eligible-content");
+
+ if (getComputedStyle(content).display === "none") {
+  content.style.display = "block";
+  button.textContent = "Hide Eligible List ▲";
+ } else {
+  content.style.display = "none";
+  button.textContent = "Show Eligible List ▼";
+ }
+}
+
+function toggleIneligibleList(id, button) {
+ const content = document.getElementById(id + "-ineligible-content");
+
+ if (getComputedStyle(content).display === "none") {
+  content.style.display = "block";
+  button.textContent = "Hide Ineligible List ▲";
+ } else {
+  content.style.display = "none";
+  button.textContent = "Show Ineligible List ▼";
  }
 }
 function toggleRectification(id, button) {
