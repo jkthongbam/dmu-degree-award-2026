@@ -774,6 +774,7 @@ async function loadCategory(category) {
 -------------------------------------------------- */
 const rectificationData = {};
 const rectificationFiles = {
+ "phd": "rectification-phd.csv",
  "pg": "rectification-pg.csv",
  "ug-arts": "rectification-ug-arts.csv",
  "ug-science": "rectification-ug-science.csv",
@@ -1288,9 +1289,16 @@ const rectificationSection = document.createElement("section");
    or section of the Examination Branch on or before 31st December 2026.
   </p>
 
-  
+ <h3>1. Ph.D.</h3>
+<p class="list-intro">
+ Contact: Examination Section (Ph.D.)
+</p>
+<button class="toggle-btn" onclick="toggleRectification('phd', this)">
+ Show List ▼
+</button>
+<div id="rect-phd" style="display:none;"></div> 
 
- <h3>1. PG</h3>
+ <h3>2. PG</h3>
 <p class="list-intro">
  Contact: Examination Section (PG)
 </p>
@@ -1299,7 +1307,7 @@ const rectificationSection = document.createElement("section");
 </button>
 <div id="rect-pg" style="display:none;"></div>
 
-<h3>2. UG – Arts</h3>
+<h3>3. UG – Arts</h3>
 <p class="list-intro">
  Contact: Examination Section (UG – Arts)
 </p>
@@ -1308,7 +1316,7 @@ const rectificationSection = document.createElement("section");
 </button>
 <div id="rect-ug-arts" style="display:none;"></div>
 
-<h3>3. UG – Science</h3>
+<h3>4. UG – Science</h3>
 <p class="list-intro">
  Contact: Examination Section (UG – Science)
 </p>
@@ -1317,7 +1325,7 @@ const rectificationSection = document.createElement("section");
 </button>
 <div id="rect-ug-science" style="display:none;"></div>
 
-<h3>4. UG – Commerce &amp; Law</h3>
+<h3>5. UG – Commerce &amp; Law</h3>
 <p class="list-intro">
  Contact: Examination Section (UG – Commerce & Law)
 </p>
@@ -1326,7 +1334,7 @@ const rectificationSection = document.createElement("section");
 </button>
 <div id="rect-ug-commerce-law" style="display:none;"></div>
 
-<h3>5. M.Voc. &amp; B.Voc.</h3>
+<h3>6. M.Voc. &amp; B.Voc.</h3>
 <p class="list-intro">
  Contact: Examination Section (M.Voc. &amp; B.Voc.)
 </p>
